@@ -1,0 +1,10 @@
+# SECRETS : ne JAMAIS commiter
+firmware/secrets.h
+
+# Fichiers générés / éditeurs
+build/
+.vscode/
+.idea/
+*.bin
+*.elf
+.DS_Store

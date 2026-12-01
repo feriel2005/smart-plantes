@@ -1,0 +1,35 @@
+@startuml
+title Activités : traitement d'une mesure
+start
+:Réveil de l'ESP32;
+:Lire DHT22 (T, H) et capteur d'air;
+if (Lecture DHT22 valide ?) then (non)
+  :Réessayer (max 3 fois);
+  if (Toujours invalide ?) then (oui)
+    :Ignorer ce cycle;
+    stop
+  endif
+endif
+:Charger la zone idéale (Flash);
+:Comparer chaque mesure à la zone (avec hystérésis);
+if (Au moins une mesure hors zone ?) then (oui)
+  :Ajouter periodeMin au cumul hors zone;
+  if (Cumul >= durée X et alerte non envoyée ?) then (oui)
+    :Construire le message conseil;
+    :Se connecter au Wi-Fi;
+    if (Envoi Telegram réussi ?) then (oui)
+      :Marquer l'alerte comme envoyée;
+    else (non)
+      :Réessayer au prochain réveil;
+    endif
+  else (non)
+  endif
+else (non)
+  :Remettre le cumul à zéro;
+  if (Une alerte était active ?) then (oui)
+    :Envoyer "Retour à la normale";
+  endif
+endif
+:Passer le relais (Flash, MQTT, sommeil);
+stop
+@enduml

@@ -1,0 +1,1 @@
+Captures et résultats de tests (un sous-dossier par module).
