@@ -34,6 +34,17 @@ décision + Telegram (Feriel) → historique en Flash (Lina) → publication MQT
 
 Voir **CONVENTIONS.md** (noms, formats JSON, topics MQTT, workflow Git).
 
+## Broker MQTT
+
+| | |
+|---|---|
+| Broker | `broker.emqx.io` (public, gratuit) |
+| Port ESP32 (TCP) | `1883` |
+| Port dashboard (WebSocket) | `8083`, chemin `/mqtt` |
+| Préfixe des topics | `insat/rt3/plantes/<nom-equipe>` (défini dans `config.h`) |
+
+Dans `firmware/secrets.h` : `MQTT_HOST "broker.emqx.io"` et `MQTT_PORT 1883`.
+Le broker est public : aucune donnée personnelle dans les messages.
 ## Avancement
 
 - [ ] capteurs / décision / Telegram (Feriel)
